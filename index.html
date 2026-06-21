@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best of Luck, My Love! ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --color-cream: #fdfbfb;
+            --color-blush: #fbc2eb;
+            --color-lavender: #a18cd1;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a18cd1 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #374151;
+            overflow-x: hidden;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Animations */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .heart-rise {
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+
+        /* 3D Flip Cards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        
+        .flip-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.5); border-radius: 10px; }
+    </style>
+</head>
+<body class="relative pb-20">
+
+    <!-- Background Floating Elements Container -->
+    <div id="floating-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Music Player (Hidden audio, visible toggle) -->
+    <!-- Using a gentle public domain piano loop -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="fixed top-4 right-4 z-50 glass p-3 rounded-full text-purple-800 hover:bg-white/60 transition-colors shadow-lg flex items-center justify-center gap-2 group" aria-label="Toggle Music">
+        <i data-lucide="music" class="w-5 h-5"></i>
+        <span class="text-sm font-medium hidden md:block max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap">Play Music</span>
+    </button>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 pt-16 md:pt-24 flex flex-col items-center">
+        
+        <!-- Hero Section -->
+        <header class="text-center mb-12 floating">
+            <h2 class="text-pink-800 text-lg md:text-xl font-medium tracking-widest uppercase mb-2">To My Beautiful Girl</h2>
+            <h1 class="font-script text-5xl md:text-7xl text-purple-900 font-bold mb-4 drop-shadow-sm">
+                Best of Luck! ✨
+            </h1>
+            <div class="inline-block glass px-6 py-2 rounded-full text-purple-800 font-semibold shadow-sm text-sm md:text-base">
+                Re-NEET • 21 June
+            </div>
+        </header>
+
+        <!-- Love Letter Card -->
+        <section class="glass w-full rounded-3xl p-6 md:p-10 mb-12 text-center relative overflow-hidden">
+            <!-- Decorative corner icons -->
+            <i data-lucide="sparkles" class="absolute top-4 left-4 text-pink-400 opacity-50 w-6 h-6"></i>
+            <i data-lucide="heart" class="absolute bottom-4 right-4 text-pink-400 opacity-50 w-6 h-6 fill-current"></i>
+            
+            <h3 class="font-script text-3xl md:text-4xl text-pink-700 mb-6">My Dearest,</h3>
+            <p class="text-gray-800 text-lg md:text-xl leading-relaxed mb-4">
+                You’ve worked so incredibly hard, pouring your heart and soul into your preparation. Remember that one exam cannot define your brilliance, your kindness, or your worth. 
+            </p>
+            <p class="text-gray-800 text-lg md:text-xl leading-relaxed mb-6">
+                I am already so proud of the dedication you've shown. Take a deep breath, trust your preparation, and go shine, my girl! I believe in you more than words can say.
+            </p>
+            <p class="font-script text-2xl text-purple-800 mt-8">With all my love & support 💖</p>
+        </section>
+
+        <!-- Interactive Surprises -->
+        <section class="w-full mb-16">
+            <h3 class="text-center text-purple-900 font-semibold text-xl mb-6 flex items-center justify-center gap-2">
+                <i data-lucide="gift" class="w-5 h-5 text-pink-600"></i> Reveal a Little Luck
+            </h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Card 1 -->
+                <div class="flip-card perspective-1000 w-full h-32 md:h-40 cursor-pointer group" onclick="toggleCard(this)">
+                    <div class="card-inner relative w-full h-full transform-style-3d shadow-sm hover:shadow-md transition-shadow rounded-2xl">
+                        <!-- Front -->
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex flex-col items-center justify-center p-4">
+                            <i data-lucide="heart-handshake" class="w-8 h-8 text-pink-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-purple-900 font-semibold text-sm">Tap Me</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex items-center justify-center p-4 text-center rotate-y-180 bg-white/60">
+                            <span class="text-gray-800 text-sm font-medium">You are smarter than you think! 🧠💖</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card perspective-1000 w-full h-32 md:h-40 cursor-pointer group" onclick="toggleCard(this)">
+                    <div class="card-inner relative w-full h-full transform-style-3d shadow-sm hover:shadow-md transition-shadow rounded-2xl">
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex flex-col items-center justify-center p-4">
+                            <i data-lucide="star" class="w-8 h-8 text-yellow-500 mb-2 group-hover:scale-110 transition-transform fill-yellow-500/20"></i>
+                            <span class="text-purple-900 font-semibold text-sm">Tap Me</span>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex items-center justify-center p-4 text-center rotate-y-180 bg-white/60">
+                            <span class="text-gray-800 text-sm font-medium">Your dedication inspires me! 🌟</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card perspective-1000 w-full h-32 md:h-40 cursor-pointer group" onclick="toggleCard(this)">
+                    <div class="card-inner relative w-full h-full transform-style-3d shadow-sm hover:shadow-md transition-shadow rounded-2xl">
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex flex-col items-center justify-center p-4">
+                            <i data-lucide="smile" class="w-8 h-8 text-pink-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-purple-900 font-semibold text-sm">Tap Me</span>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex items-center justify-center p-4 text-center rotate-y-180 bg-white/60">
+                            <span class="text-gray-800 text-sm font-medium">Take it one question at a time! 📝</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card perspective-1000 w-full h-32 md:h-40 cursor-pointer group" onclick="toggleCard(this)">
+                    <div class="card-inner relative w-full h-full transform-style-3d shadow-sm hover:shadow-md transition-shadow rounded-2xl">
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex flex-col items-center justify-center p-4">
+                            <i data-lucide="sun" class="w-8 h-8 text-yellow-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-purple-900 font-semibold text-sm">Tap Me</span>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden glass rounded-2xl flex items-center justify-center p-4 text-center rotate-y-180 bg-white/60">
+                            <span class="text-gray-800 text-sm font-medium">I'll be waiting with a big hug! 🫂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celebration Trigger -->
+        <section class="text-center w-full mb-8">
+            <button id="celebrate-btn" class="glass px-8 py-4 rounded-full text-purple-900 font-bold text-lg shadow-lg hover:bg-white/60 hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center gap-3 mx-auto">
+                <i data-lucide="party-popper" class="w-6 h-6 text-pink-600"></i>
+                Start the Celebration!
+            </button>
+        </section>
+
+        <!-- Hidden Quote Carousel (Reveals on Celebrate) -->
+        <section id="celebration-section" class="w-full glass rounded-3xl p-8 text-center transition-all duration-1000 opacity-0 hidden transform translate-y-4">
+            <h3 class="font-script text-3xl md:text-4xl text-purple-800 mb-6">You've Got This!</h3>
+            <div class="relative h-24 flex items-center justify-center">
+                <p id="quote-text" class="text-lg md:text-xl text-gray-800 italic font-medium transition-opacity duration-500 opacity-100">
+                    "Believe you can and you're halfway there."
+                </p>
+            </div>
+            <div class="flex justify-center gap-2 mt-4" id="carousel-dots">
+                <!-- Dots added by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- Floating Background Elements ---
+        const emojis = ['💖', '✨', '🌸', '💫', '🤍', '🩺'];
+        const floatingContainer = document.getElementById('floating-container');
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            el.classList.add('absolute', 'text-2xl', 'opacity-40', 'heart-rise');
+            
+            // Randomize position, size, and duration
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 8 + 6) + 's'; // 6 to 14 seconds
+            el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            
+            floatingContainer.appendChild(el);
+            
+            // Cleanup
+            setTimeout(() => {
+                el.remove();
+            }, 15000);
+        }
+
+        // Create elements periodically
+        setInterval(createFloatingElement, 1000);
+        // Initial batch
+        for(let i=0; i<10; i++) {
+            setTimeout(createFloatingElement, Math.random() * 3000);
+        }
+
+
+        // --- Music Player Logic ---
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                musicBtn.innerHTML = `
+                    <i data-lucide="music" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium hidden md:block max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap">Play Music</span>
+                `;
+                lucide.createIcons();
+            } else {
+                audio.play().catch(e => console.log("Audio play failed:", e));
+                musicBtn.innerHTML = `
+                    <i data-lucide="music-4" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium hidden md:block max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap">Pause Music</span>
+                `;
+                lucide.createIcons();
+            }
+            isPlaying = !isPlaying;
+        });
+
+
+        // --- Flip Card Logic ---
+        function toggleCard(card) {
+            card.classList.toggle('flipped');
+            // Little haptic feedback simulation / pop
+            if(card.classList.contains('flipped')) {
+                confetti({
+                    particleCount: 30,
+                    spread: 40,
+                    origin: {
+                        x: card.getBoundingClientRect().left / window.innerWidth + 0.1,
+                        y: card.getBoundingClientRect().top / window.innerHeight + 0.1
+                    },
+                    colors: ['#fbc2eb', '#a18cd1', '#ffffff']
+                });
+            }
+        }
+
+
+        // --- Celebration & Quote Carousel Logic ---
+        const celebrateBtn = document.getElementById('celebrate-btn');
+        const celebrationSection = document.getElementById('celebration-section');
+        const quoteText = document.getElementById('quote-text');
+        const carouselDots = document.getElementById('carousel-dots');
+        
+        const quotes = [
+            "\"Believe you can and you're halfway there.\" ✨",
+            "\"Success is not final, failure is not fatal: it is the courage to continue that counts.\" 💖",
+            "\"You are capable of amazing things.\" 🌟",
+            "\"Your potential is endless. Go do what you were created to do!\" 🩺",
+            "\"Breathe. Trust your hard work. You are ready.\" 🌸"
+        ];
+        
+        let currentQuoteIdx = 0;
+        let quoteInterval;
+
+        // Setup dots
+        quotes.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('w-2', 'h-2', 'rounded-full', 'bg-white/50', 'transition-colors', 'duration-300');
+            if(idx === 0) dot.classList.replace('bg-white/50', 'bg-pink-600');
+            carouselDots.appendChild(dot);
+        });
+
+        function updateQuote() {
+            quoteText.style.opacity = 0;
+            
+            setTimeout(() => {
+                currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+                quoteText.innerText = quotes[currentQuoteIdx];
+                quoteText.style.opacity = 1;
+                
+                // Update dots
+                Array.from(carouselDots.children).forEach((dot, idx) => {
+                    if(idx === currentQuoteIdx) {
+                        dot.classList.replace('bg-white/50', 'bg-pink-600');
+                    } else {
+                        dot.classList.replace('bg-pink-600', 'bg-white/50');
+                    }
+                });
+            }, 500);
+        }
+
+        function fireConfetti() {
+            var duration = 3000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        celebrateBtn.addEventListener('click', () => {
+            // Trigger Confetti
+            fireConfetti();
+            
+            // Play music if not already playing
+            if (!isPlaying) {
+                musicBtn.click();
+            }
+
+            // Hide button, show section
+            celebrateBtn.parentElement.classList.add('hidden');
+            celebrationSection.classList.remove('hidden');
+            
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                celebrationSection.classList.remove('opacity-0', 'translate-y-4');
+                celebrationSection.classList.add('opacity-100', 'translate-y-0');
+            }, 50);
+
+            // Start Carousel
+            quoteInterval = setInterval(updateQuote, 4000);
+        });
+
+    </script>
+</body>
+</html>
